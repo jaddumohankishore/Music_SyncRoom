@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard · LiSync</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="topbar"><div class="logo">LiSync</div><div><span id="welcome"></span></div></header>
+<main class="container">
+<div class="grid two">
+<section class="card"><h2>Create a room</h2><p class="muted">You become the room admin automatically.</p><form id="createRoom"><input id="roomName" placeholder="Weekend Party" required><button class="btn primary full">Create room</button></form><p id="createMsg" class="message"></p></section>
+<section class="card"><h2>Join a room</h2><p class="muted">Enter the 6-character room code.</p><form id="joinRoom"><input id="roomCode" placeholder="X7K92P" maxlength="6" required><button class="btn primary full">Request to join</button></form><p id="joinMsg" class="message"></p></section>
+</div>
+<section class="card"><div class="section-head"><div><h2>My Music</h2><p class="muted">Upload music you have the right to share. No account required.</p></div><label class="btn primary upload-label">Upload song<input id="songFile" type="file" accept=".mp3,.wav,.ogg,.m4a,.aac" hidden></label></div>
+<div id="uploadStatus" class="message"></div><div id="songs" class="song-list"></div></section>
+</main>
+<script src="/static/common.js"></script><script src="/static/dashboard.js"></script><script>initDashboard();</script>
+</body></html>

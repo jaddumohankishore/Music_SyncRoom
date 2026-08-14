@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07080d">
+  <meta name="description" content="LiSync — listen together in perfect sync.">
+  <title>LiSync · Listen together</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="ls-home">
+  <div class="ls-noise" aria-hidden="true"></div>
+  <div class="ls-orb ls-orb-one" aria-hidden="true"></div>
+  <div class="ls-orb ls-orb-two" aria-hidden="true"></div>
+
+  <main class="ls-shell">
+    <header class="ls-header">
+      <a class="ls-mini-brand" href="/" aria-label="LiSync home">
+        <span class="ls-mini-icon">L</span>
+        <span>LiSync</span>
+      </a>
+      <div class="ls-header-actions">
+        <span class="ls-live-dot"><i></i> Live rooms</span>
+        <a id="accountAction" class="ls-account" href="/dashboard.html">Open dashboard</a>
+      </div>
+    </header>
+
+    <section class="ls-hero" aria-labelledby="joinTitle">
+      <div class="ls-jmk">JMK</div>
+      <div class="ls-brand-wordmark" aria-label="LiSync">LiSync</div>
+      <div class="ls-brand-line"><span></span><b>LISTEN · TOGETHER · IN SYNC</b><span></span></div>
+
+      <div class="ls-hero-copy">
+        <div class="ls-kicker"><span class="ls-spark">✦</span> Your music. Your people. One moment.</div>
+        <h1 id="joinTitle">Make every beat<br><em>happen together.</em></h1>
+        <p>Drop into a room, press play, and share the exact same moment with everyone — wherever they are.</p>
+      </div>
+
+      <div class="ls-command-card">
+        <div class="ls-card-glow" aria-hidden="true"></div>
+        <div class="ls-card-top">
+          <div>
+            <span class="ls-card-label">ROOM ACCESS</span>
+            <strong>Enter your room code</strong>
+          </div>
+          <span class="ls-secure">PASSWORDLESS <span>•</span> LIVE</span>
+        </div>
+
+        <form id="quickJoinForm" class="ls-code-form" autocomplete="off">
+          <label class="sr-only" for="quickRoomCode">Room code</label>
+          <div class="ls-input-wrap">
+            <span class="ls-hash">#</span>
+            <input id="quickRoomCode" name="code" maxlength="6" minlength="6" placeholder="ABC123" inputmode="text" autocapitalize="characters" spellcheck="false" aria-label="6 character room code" required>
+            <span class="ls-input-hint">6 CHAR</span>
+          </div>
+          <button class="ls-join-btn" type="submit">
+            <span>Join the room</span>
+            <span class="ls-arrow">↗</span>
+          </button>
+        </form>
+        <p id="quickJoinMsg" class="ls-message" role="status"></p>
+
+        <div class="ls-or"><span>or</span></div>
+
+        <button id="createRoomBtn" class="ls-create-btn" type="button">
+          <span class="ls-plus">+</span>
+          <span class="ls-create-copy"><b>Create a new room</b><small>Start a shared listening session</small></span>
+          <span class="ls-chevron">→</span>
+        </button>
+
+        <div class="ls-user-row">
+          <div class="ls-avatar">◎</div>
+          <div class="ls-user-copy">
+            <span>ACCESS</span>
+            <strong>No account required</strong>
+          </div>
+          <span class="ls-user-state"><i></i> Ready</span>
+        </div>
+      </div>
+
+      <div class="ls-features" aria-label="LiSync features">
+        <div><span>◉</span><b>Synced playback</b><small>One timeline</small></div>
+        <div><span>♬</span><b>Shared rooms</b><small>Bring your people</small></div>
+        <div><span>⌁</span><b>Works anywhere</b><small>Phone or laptop</small></div>
+      </div>
+    </section>
+
+    <footer class="ls-footer">
+      <span>LiSync <b>×</b> JMK</span>
+      <span>Built for shared listening</span>
+      <a href="/dashboard.html">Dashboard →</a>
+    </footer>
+  </main>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/home.js"></script>
+</body>
+</html>

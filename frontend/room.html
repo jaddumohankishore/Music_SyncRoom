@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room · LiSync</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/player.css">
+</head>
+<body>
+<header class="topbar"><div class="logo">LiSync</div><div><span class="muted">Anonymous session</span><button id="leaveBtn" class="btn small danger">Leave room</button></div></header>
+<main class="container">
+  <div class="room-head card"><div><p class="eyebrow">ROOM</p><h1 id="roomName">Loading...</h1><div class="code-box">Code <strong id="roomCode">------</strong><button id="copyCode" class="btn tiny ghost">Copy</button></div></div><div id="roleBadge" class="badge">Member</div></div>
+  <div class="grid room-grid">
+    <section class="card player-card sr-card">
+      <div class="sr-player" id="srPlayer">
+        <div class="sr-glow"></div>
+        <div class="sr-header">
+          <div class="sr-cover"><div class="sr-disc"><span id="srCoverIcon">♪</span></div></div>
+          <div class="sr-track"><div class="sr-kicker">NOW PLAYING</div><div class="sr-title" id="songTitle">Nothing selected</div><div class="sr-artist" id="songArtist">Waiting for admin</div></div>
+          <div class="sr-live-wrap"><span class="sr-live" id="syncDot">●</span><span>LIVE</span></div>
+        </div>
+        <audio id="audio" preload="auto"></audio>
+        <div class="sr-progress">
+          <span id="currentTime">0:00</span>
+          <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+          <span id="duration">0:00</span>
+        </div>
+        <div class="sr-progress-label"><span>POSITION</span><span>SYNCED PLAYBACK</span></div>
+        <div class="sr-main-controls">
+          <button id="shuffleBtn" class="sr-btn" data-tip="Shuffle" aria-label="Shuffle" aria-pressed="false">🔀</button>
+          <button id="rewindBtn" class="sr-btn" data-tip="Back 10 seconds" aria-label="Back 10 seconds">↶<small>10</small></button>
+          <button id="prevBtn" class="sr-btn sr-big" data-tip="Previous" aria-label="Previous">⏮</button>
+          <button id="playBtn" class="sr-btn sr-play" data-tip="Play" aria-label="Play / Pause">▶</button>
+          <button id="nextBtn" class="sr-btn sr-big" data-tip="Next" aria-label="Next">⏭</button>
+          <button id="forwardBtn" class="sr-btn" data-tip="Forward 10 seconds" aria-label="Forward 10 seconds">↷<small>10</small></button>
+          <button id="repeatBtn" class="sr-btn" data-tip="Repeat off" aria-label="Repeat">↻</button>
+        </div>
+        <div class="sr-secondary">
+          <div class="sr-volume"><button id="muteBtn" class="sr-btn mini" data-tip="Mute" aria-label="Mute">🔊</button><input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div>
+          <button id="speedBtn" class="sr-chip" data-tip="Playback speed" aria-label="Playback speed">1×</button>
+          <button id="loopABtn" class="sr-btn mini" data-tip="Set loop A" aria-label="Set loop A">Ⓐ</button>
+          <button id="loopBBtn" class="sr-btn mini" data-tip="Set loop B" aria-label="Set loop B">Ⓑ</button>
+          <button id="loopClearBtn" class="sr-btn mini" data-tip="Clear A-B loop" aria-label="Clear A-B loop">⤨</button>
+        </div>
+        <div class="sr-loop"><span id="loopStatus">A/B loop off</span></div>
+        <div class="sr-bottom"><span id="syncStatus">Connecting…</span><span id="playerMode">ADMIN</span></div>
+      </div>
+    </section>
+    <aside class="card"><h2>Members</h2><div id="members"></div><div id="requestsWrap"><hr><h2>Join requests</h2><div id="requests"></div><div id="songRequestsWrap"><hr><h2>Song requests</h2><div id="songRequests"></div></div></div></aside>
+  </div>
+  <section class="card">
+    <div class="section-head"><div><h2>Room Queue</h2><p id="queueHint" class="muted">Everyone can see the shared queue.</p></div><button id="clearQueue" class="btn small danger">Clear queue</button></div>
+    <div id="queueList" class="queue-list"></div>
+  </section>
+  <section class="card">
+    <div class="section-head"><div><h2>My Music</h2><p class="muted">Upload music from your dashboard or add it here.</p></div><a class="btn small ghost" href="/dashboard.html">My dashboard</a></div>
+    <div id="library" class="song-list"></div>
+  </section>
+</main>
+<script src="/static/common.js"></script><script src="/static/room.js"></script><script>document.getElementById('clearQueue').onclick=window.clearQueue; initRoom();</script>
+</body></html>
